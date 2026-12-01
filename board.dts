@@ -1,0 +1,38 @@
+/dts-v1/;
+
+// Xiaomi Redmi Note 12 4G (tapas/topaz). Started by tools/boards.py new from topaz-phone.dts.
+// Every value here is to be checked against the device before it is relied on (Documentation/porting.md).
+/ {
+	name = "topaz";                         // what the loader puts in /chosen/darwin-board
+	description = "Xiaomi Redmi Note 12 4G (tapas/topaz)";
+	soc = "sm6225";
+
+	// Nothing yet: a feature is listed once its driver has been seen to work on this board
+	// (Documentation/porting.md goes through them in the order to try).
+	features = <>;
+
+	// The panel: qcom,mdss_dsi_panel_m7_38_0c_0a_fhdp_video ("m7 38 0c 0a video mode fhdp dsi panel")
+	backlight {
+		type = "dcs";
+		panel-mode = "video";
+		min = <1>;
+		max = <2047>;
+		restore = <307>;
+		bytes = <2>;
+		byte-order = "msb-first";
+	};
+
+	// The keys on the PMICs, for the feature "buttons-pmic": SPMI slave << 8 | the high byte of the
+	// peripheral's registers.
+	buttons {
+		pon = <0x008>;
+		pon-name = "the PM6125's power-on block";
+		volume-up = <0x0c4>;
+		volume-up-name = "GPIO5 of the PM6125";
+	};
+
+	// The microphones' codec, for the feature "mic-wcd938x": its reset pin is from the tree.
+	mic {
+		codec-reset = <92>;
+	};
+};
