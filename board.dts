@@ -35,4 +35,20 @@
 	mic {
 		codec-reset = <92>;
 	};
+
+	loader {
+		fb-base = <0x5c000000>;
+	};
+
+	uefi {
+		fd-base = <0x5fc00000>;
+		fd-size = <0x300000>;
+		header-version = <4>;
+	};
+
+	boot {
+		fastboot-product = "tapas";
+		cpus = <4>;
+		bootargs = "serial=3", "-v";
+	};
 };

@@ -83,8 +83,9 @@
 		gic-redist = <0x0f300000>;      // ... its second
 		ufs = <0x04804000>;             // optional: the UFS host controller (the ufshc node's reg "ufs_mem"), for the
 		                                // loader's and the kernel's own requests to the storage (ufs_native=)
-		cores = <8>;                    // the cpu@ nodes
-		core-shift = <8>;               // where the core's number is in its reg: 8 for 0x000, 0x100 ..., 0 for 0, 1 ...
-		small-cores = <0x1>;            // optional: a bit for each core of the lowest capacity-dmips-mhz
+		cores = <8>;                    // the cpu@ nodes (4 Silver + 4 Gold; only Gold has 16K pages)
+		core-shift = <8>;               // where the cluster is in its reg: 0x000..0x003 Silver, 0x100..0x103 Gold
+		cpu-mpidrs = <0x100 0x101 0x102 0x103>; // only the 4 Gold Cortex-A73 cores support 16K pages for XNU
+		small-cores = <0x0>;
 	};
 };
