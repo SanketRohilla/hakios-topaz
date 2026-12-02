@@ -9,7 +9,7 @@
 
 	// Nothing yet: a feature is listed once its driver has been seen to work on this board
 	// (Documentation/porting.md goes through them in the order to try).
-	features = "buttons-pmic", "cpufreq-epss", "display-scan";
+	features = "buttons-pmic", "cpufreq-epss", "display-scan", "touch-ft5x06";
 
 	// The panel: qcom,mdss_dsi_panel_m7_38_0c_0a_fhdp_video ("m7 38 0c 0a video mode fhdp dsi panel")
 	backlight {
@@ -29,6 +29,20 @@
 		pon-name = "the PM6125's power-on block";
 		volume-up = <0x0c4>;
 		volume-up-name = "GPIO5 of the PM6125";
+	};
+
+	// FocalTech touchscreen on I2C (qupv3_se2_i2c: gpio6 SDA, gpio7 SCL in WEST tile 0x500000).
+	// AVDD power switch is gpio36 in EAST tile (0xd00000).
+	touch-i2c {
+		sda = <6>;
+		scl = <7>;
+		interrupt = <80>;
+		reset = <86>;
+		analog-enable = <36>;
+		analog-tlmm = <0x00d00000>;
+		address = <0x38>;
+		contacts = <10>;
+		coordinates = <1080 2400>;
 	};
 
 	// The microphones' codec, for the feature "mic-wcd938x": its reset pin is from the tree.
