@@ -9,7 +9,7 @@
 
 	// Nothing yet: a feature is listed once its driver has been seen to work on this board
 	// (Documentation/porting.md goes through them in the order to try).
-	features = <>;
+	features = "buttons-pmic", "cpufreq-epss", "display-scan";
 
 	// The panel: qcom,mdss_dsi_panel_m7_38_0c_0a_fhdp_video ("m7 38 0c 0a video mode fhdp dsi panel")
 	backlight {
@@ -34,6 +34,11 @@
 	// The microphones' codec, for the feature "mic-wcd938x": its reset pin is from the tree.
 	mic {
 		codec-reset = <92>;
+	};
+
+	// Throttling floors per CPU frequency domain (Silver 0..3, Gold 4..7).
+	thermal {
+		floor-mhz = <1000 1000>;
 	};
 
 	loader {
