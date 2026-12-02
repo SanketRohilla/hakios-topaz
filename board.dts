@@ -68,6 +68,6 @@
 	boot {
 		fastboot-product = "tapas";
 		cpus = <4>;
-		bootargs = "serial=3", "-v";
+		bootargs = "serial=3", "-v", "cpufreq=1", "backlight=2", "thermal=2", "buttons=1", "touchscreen=1";
 	};
 };
