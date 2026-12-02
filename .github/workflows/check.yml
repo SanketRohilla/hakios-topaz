@@ -11,8 +11,8 @@ permissions:
 
 env:
   # the kernel's repository, and the branch of it this phone is built with
-  KERNEL_REPOSITORY: oosexgang/xnu-kernel-qcom
-  KERNEL_REF: ''
+  KERNEL_REPOSITORY: SanketRohilla/hakios-xnu-kernel
+  KERNEL_REF: topaz-bringup
 
 jobs:
   check:
